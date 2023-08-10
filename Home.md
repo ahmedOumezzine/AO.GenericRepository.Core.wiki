@@ -35,4 +35,5 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>(
 builder.Services.AddScoped(typeof(IGenericRepository<>), (typeof(GenericRepository<>)));
 ```
     
-### Pour une documentation plus détaillée, veuillez visiter [Documentation Wiki]([https://github.com/ahmedOumezzine/AO.GenericRepository.Core](https://github.com/ahmedOumezzine/AO.GenericRepository.Core/wiki)
+### Pour une documentation plus détaillée
+veuillez visiter [Documentation Wiki]([https://github.com/ahmedOumezzine/AO.GenericRepository.Core](https://github.com/ahmedOumezzine/AO.GenericRepository.Core/wiki)
