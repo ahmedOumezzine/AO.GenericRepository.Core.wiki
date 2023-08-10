@@ -1,0 +1,1 @@
+[Nuget](https://www.nuget.org/packages/AO.GenericRepository.Core)
