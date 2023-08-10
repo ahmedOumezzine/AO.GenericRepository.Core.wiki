@@ -36,4 +36,5 @@ builder.Services.AddScoped(typeof(IGenericRepository<>), (typeof(GenericReposito
 ```
     
 ### Pour une documentation plus détaillée
+
 veuillez visiter [Documentation Wiki]([https://github.com/ahmedOumezzine/AO.GenericRepository.Core](https://github.com/ahmedOumezzine/AO.GenericRepository.Core/wiki)
