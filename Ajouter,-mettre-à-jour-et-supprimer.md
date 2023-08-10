@@ -18,29 +18,28 @@
 ## 3. Pour mettre à jour ou modifier une entité :
 
 ```
-
-
+var itemToBeUpdated = new MyCLass()
+{
+   Id = 1,
+   Name = "Ahmed",
+   ..........
+}
+ _repository.UpdateAndSave(itemToBeUpdated );
 ```
 
 
-## 4. Pour mettre à jour ou modifier la collection d'entités :
-
-```
-
-
-```
 
 ## 5. Pour supprimer une entité :
 
 ```
-
+   var itemToBeDeleted = await _repository.GetByIdAsync(id);
+   _repository.DeleteAndSave(itemToBeDeleted);
 
 ```
 ## 6. Pour supprimer une collection d'entités :
 
 ```
-
+  var listToBeDeleted  = await _repositorySkill.GetAllAsync();
+  _repositorySkill.DeleteRangeAndSave(listToBeDeleted);
 
 ```
-
-
