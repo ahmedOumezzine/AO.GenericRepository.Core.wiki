@@ -1,1 +1,43 @@
 Welcome to the AO.GenericRepository.Core wiki!
+
+1. Pour obtenir toutes les données :
+```
+var DataList =  await _repository.GetAllAsync();
+```
+
+2. Pour obtenir une liste filtrée de données :
+```
+var DataList =  await _repository.FindAllAsync(e => e.Name.Contains("Ahmed"));
+```
+
+
+
+3. Pour obtenir une liste de données par spécification :
+
+le premier a choisi vous devez déclarer votre spécification avec votre exigence
+```
+ public class myCustomSpecification: BaseSpecifcation<YourClass>
+    {
+        public myCustomSpecification(int Id) : base(x => x.Id == Id)
+        {
+            // si tu aime include des modeles
+            // AddInclude(x => x.Obj1);
+        }
+    }
+```
+
+pour obtenier votre resultat il faut utiliser ca syntaxe : 
+```
+ var result = _repository.FindWithSpecificationPattern(new myCustomSpecification(id)).FirstOrDefault();
+```
+
+
+4. Pour obtenir une entité par Id (clé primaire) :
+```
+var result = await _repository.GetByIdAsync(1);
+
+```
+
+5. Pour obtenir une seule entité par n'importe quelle condition/filtre :
+
+Employee employee = await _repository.GetAsync<Employee>(e => e.Name == "Tanvir");
