@@ -40,4 +40,15 @@ var result = await _repository.GetByIdAsync(1);
 
 5. Pour obtenir une seule entité par n'importe quelle condition/filtre :
 
-Employee employee = await _repository.GetAsync<Employee>(e => e.Name == "Tanvir");
+```
+var result = await _repository.FindAsync(e => e.Name == "Ahmed");
+
+```
+
+6. Pour obtenir le nombre d'entités avec ou sans condition :
+
+```
+int count =   await _repository.GetCountAsync(); // Count of all
+int count =   await _repository.GetCountAsync(e => e.Name= "Ahmed"); // Count with specified condtion
+
+```
