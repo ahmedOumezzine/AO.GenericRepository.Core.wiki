@@ -1,101 +1,38 @@
-Welcome to the AO.GenericRepository.Core wiki!
+# EF Core Generic Repository
 
-# I- Usage Guidelines: Queries Get
+Cette bibliothèque est une implémentation de référentiel générique pour EF Core ORM qui supprimera la douleur des développeurs pour écrire une couche de référentiel pour chaque projet .NET Core et .NET.
 
-## 1. Pour obtenir toutes les données :
+## ⭐ Donner une étoile
 
-```
-var DataList =  await _repository.GetAllAsync();
-```
+** Si vous trouvez cette bibliothèque utile, n'oubliez pas de m'encourager à faire encore plus de choses en attribuant une étoile à ce référentiel. Merci.**
 
-## 2. Pour obtenir une liste filtrée de données :
 
-```
-var DataList =  await _repository.FindAllAsync(e => e.Name.Contains("Ahmed"));
-```
 
-## 3. Pour obtenir une liste de données par spécification :
+## ✈️ Comment démarrer ?
 
-le premier a choisi vous devez déclarer votre spécification avec votre exigence
-```
- public class myCustomSpecification: BaseSpecifcation<YourClass>
-    {
-        public myCustomSpecification(int Id) : base(x => x.Id == Id)
-        {
-            // si tu aime include des modeles
-            // AddInclude(x => x.Obj1);
-        }
-    }
+### For full version (both query and command support):
+    
+Installez d'abord la dernière version du package nuget `AO.GenericRepository.Core` [nuget](https://www.nuget.org/packages/AO.GenericRepository.Core)  dans votre projet comme suit :
+**Package Manager Console:**
+
+```C#
+Install-Package AO.GenericRepository.Core
 ```
 
-pour obtenier votre resultat il faut utiliser ca syntaxe : 
+Then in the ConfirugeServices method of the Startup class:
+```// Add services to the container.
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+builder.Services.AddDbContext<AO.GenericRepository.Core.Contexts.DbContext>(options => options.UseSqlServer(connectionString));
+builder.Services.AddIdentity<IdentityUser, IdentityRole>(
+            o => {
+                o.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(10);
+                o.Lockout.MaxFailedAccessAttempts = 5;
+
+                o.Password.RequiredLength = 8;
+            })
+                .AddEntityFrameworkStores<AO.GenericRepository.Core.Contexts.DbContext>()
+                .AddDefaultTokenProviders();
+builder.Services.AddScoped(typeof(IGenericRepository<>), (typeof(GenericRepository<>)));
 ```
- var result = _repository.FindWithSpecificationPattern(new myCustomSpecification(id)).FirstOrDefault();
-```
-
-## 4. Pour obtenir une entité par Id (clé primaire) :
-```
-var result = await _repository.GetByIdAsync(1);
-
-```
-
-## 5. Pour obtenir une seule entité par n'importe quelle condition/filtre :
-
-```
-var result = await _repository.FindAsync(e => e.Name == "Ahmed");
-
-```
-
-## 6. Pour obtenir le nombre d'entités avec ou sans condition :
-
-```
-int count =   await _repository.GetCountAsync(); // Count of all
-int count =   await _repository.GetCountAsync(e => e.Name= "Ahmed"); // Count with specified condtion
-
-```
-
-# Consignes d'utilisation : ajouter, mettre à jour et supprimer
-
-## 1. Pour créer ou insérer une nouvelle entité :
-
-```
-
-
-```
-
-## 2. Pour créer ou insérer une collection de nouvelles entités :
-
-```
-
-
-```
-
-## 3. Pour mettre à jour ou modifier une entité :
-
-```
-
-
-```
-
-
-## 4. Pour mettre à jour ou modifier la collection d'entités :
-
-```
-
-
-```
-
-## 5. Pour supprimer une entité :
-
-```
-
-
-```
-## 6. Pour supprimer une collection d'entités :
-
-```
-
-
-```
-
-
+    
+### Pour une documentation plus détaillée, veuillez visiter [Documentation Wiki]([https://github.com/ahmedOumezzine/AO.GenericRepository.Core](https://github.com/ahmedOumezzine/AO.GenericRepository.Core/wiki)
